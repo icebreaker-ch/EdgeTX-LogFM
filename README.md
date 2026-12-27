@@ -47,7 +47,8 @@ of the number of files deleted and the saved space on the SD card.
 | Report |
 
 ## Installation
-Copy the file ```LogFM.lua``` and the folder ```LogFM``` to the ```/SCRIPTS/TOOLS``` folder on the SD card.
+Copy the folder ```LogFM``` to the ```/SCRIPTS/TOOLS``` folder on the SD card.
 
 ## Known Problems
 You need at least EdgeTX v2.11.x to be installed on your radio, because the script uses some features of the lua 5.3 syntax.
+Many log files can cause an out of memory problem on small b/w radios.

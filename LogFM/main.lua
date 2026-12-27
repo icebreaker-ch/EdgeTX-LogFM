@@ -1,9 +1,10 @@
+-- toolName = "TNS|LogFM|TNE"
 LIB_DIR = "/SCRIPTS/TOOLS/LogFM/"
 
-local LogFiles = loadfile(LIB_DIR .. "logfiles.lua")()
-local Node = loadfile(LIB_DIR .. "node.lua")()
+local LogFiles = loadScript(LIB_DIR .. "logfiles.lua")()
+local Node = loadScript(LIB_DIR .. "node.lua")()
 
-local VERSION_STRING = "v1.0.0"
+local VERSION_STRING = "v1.1.0"
 
 local INDENT = 6
 local ONE_K = 1024
@@ -125,7 +126,7 @@ function LogFM:initScreen()
 end
 
 function LogFM:readLogs()
-    self.root = Node.new(NodeData.create(1, NODE_TYPE.ROOT, "LogFM " .. VERSION_STRING, nil, true))
+    self.root = Node.new(NodeData.create(1, NODE_TYPE.ROOT, self:getTitle(), nil, true))
     self.nodes = { self.root }
     self.selectedIndex = 1
     self.windowStart = 1
@@ -217,8 +218,12 @@ function LogFM:prepareDelete()
     self.timer = getTime()
 end
 
+function LogFM:getTitle()
+    return string.format("LogFM %s", VERSION_STRING)
+end
+
 function LogFM:drawTitle()
-    lcd.drawText(LEFT, 0, "LogFM " .. VERSION_STRING, INVERS)
+    lcd.drawText(LEFT, 0, self:getTitle(), INVERS)
 end
 
 function LogFM:updateUi()
